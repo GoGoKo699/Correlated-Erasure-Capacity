@@ -22,6 +22,7 @@ Page numbers refer to the printed pagination listed in the publisher's contents.
 | Channels and environments | Sections 8.2.2, p. 357, and 8.3.1, p. 374 | The [flagged channel and complement](../science/model.md#1-one-channel-use-is-a-finite-block) separate surviving qubits, lost qubits, and the classical mask. |
 | Fidelity and channel preservation | Sections 9.2.2, p. 409, and 9.3, p. 416 | [Operational capacity](../science/model.md#2-operational-capacity-and-normalization) requires vanishing error on quantum information, including its correlations with a reference. |
 | Linear codes, CSS codes, and stabilizers | Sections 10.4.1–10.4.2, pp. 445–450; 10.5, p. 453; 10.5.8, p. 472 | The [binary plane code](../science/geometry-and-loss.md#1-the-inherited-one-qubit-css-code) uses nested linear spaces, commuting checks, and a decoder on the retained line. |
+| Shannon and binary entropy | Sections 11.1, 11.2.1 and 11.2.3, pp. 500–505 | Separating the outage indicator from the conditional mask gives the [entropy budget](../science/mask-entropy.md). |
 | Entropy and strong subadditivity | Sections 11.3.4, p. 515; 11.3.6, p. 518; 11.4, p. 519 | Classical flags produce block-diagonal states; entropy inequalities turn two retained sets into an [intersection bound](../science/model.md#3-a-two-set-entropy-inequality). |
 | Noisy quantum communication | Sections 12.4.1–12.4.3, pp. 561–568 | Entropy exchange and data processing motivate the converse. The regularized capacity theorem is supplied explicitly by Devetak, as explained below. |
 
@@ -178,6 +179,26 @@ For $`q=2^r`$, replacing each physical qudit by its $`r`$ constituent qubits pre
 
 The [capacity envelope](../science/capacity-envelope.md) owns these quantifiers and the field-size condition. The imported storage-code theorem is a genuine construction dependency; it is not implied just by knowing the CSS formalism. The resulting supremum permits a sequence of finite channels with growing input size. It does not assert a finite maximizer for every $`\alpha`$.
 
+#### Mask entropy and outages
+
+The two copies of the flag entropy cancel in coherent information (§4.2). Why can that same entropy still constrain the rate? A bound on it restricts **which mask laws are available**. Use N&C §§11.1–11.2 to split the entropy into the uncertainty of an outage and the remaining uncertainty given delivery.
+
+Consider 32 equally likely draws. Give one draw each to 17 stars and let all other draws produce the same empty mask. Nodes are pairs of star indices. Each node survives on two draws, so its survival probability is $`1/16`$. The 32 draws require five bits to distinguish, but the receiver sees only 18 outcomes. With $`s=17/32`$, the observed entropy is
+
+```math
+H(S)=h_2(s)+s\log_2 17\approx3.168645.
+```
+
+There are $`\binom{17}{2}=136`$ nodes. Each pair of distinct stars has one node in common. Recovering one logical field symbol on nonempty blocks and correcting whole-block losses gives normalized rate
+
+```math
+\frac{2s-1}{136}=\frac1{2176}.
+```
+
+Pair the 15 outages with 15 nonempty draws in each direction. Only two of the 32 pairs now have two nonempty masks. Choosing distinct stars there realizes the matching upper bound.
+
+Repeat with 16 stars and 16 outages, rebuilding the nodes as pairs of the 16 indices. The individual survival probability is unchanged. The entropy falls to three bits and the pairs can all be made disjoint. The [positive-capacity proof](../science/mask-entropy.md#5-how-positive-capacity-first-becomes-possible) goes further. At this survival probability **every** three-bit law gives zero capacity, whatever its geometry. It uses a cut to find a family in which every two masks share a site.
+
 ### 4.7 Read the geometric examples through the CSS framework
 
 **Audoux–Couvreur [AC19, Section 4.1]** supplies the binary plane code and its logical representatives on every line. In the repository's notation, the nested binary spaces are $`D\subseteq C`$, with $`\dim C-\dim D=1`$. The complete stabilizer uses $`X`$ operators indexed by $`D`$ and $`Z`$ operators indexed by $`C^\bot`$. It has $`n-1`$ independent generators and therefore encodes exactly one qubit. Using only $`X(D)`$ and $`Z(D)`$ would leave extra logical degrees of freedom in the larger planes.
@@ -206,7 +227,7 @@ The [joint proof](../science/projective-line-recovery.md) then counts how many s
 
 For the full conceptual story, use [M01–M12](milestones.md) to assemble the physical systems, flags, entropy tools, and coding framework, then [M13–M30](milestones.md) to connect the converse, achieving sequence, geometric examples, and their physical meaning. The map has exactly 30 project-defined targets; this bridge explains the connections between them rather than defining another sequence.
 
-For a direct proof route, read [the model and overlap converse](../science/model.md), [the extremal capacities](../science/capacity-envelope.md), and [the geometric channel families](../science/geometry-and-loss.md), in that order. The [scientific entrypoint](../science/README.md) summarizes how those topics fit together.
+For a direct proof route, read [the model and overlap converse](../science/model.md), [the extremal capacities](../science/capacity-envelope.md), [entropy of the mask](../science/mask-entropy.md), and [the geometric channel families](../science/geometry-and-loss.md), in that order. The [scientific entrypoint](../science/README.md) summarizes how those topics fit together.
 
 For a construction route, begin with the complete CSS encoder and line decoder, then compare the three mask laws in the geometry account. Consult [verification](../verification/README.md) for finite-field, encoded-state, and transport checks. Those calculations validate specified finite cases and normalization; they do not numerically optimize unrestricted quantum capacity or replace the all-size proofs.
 

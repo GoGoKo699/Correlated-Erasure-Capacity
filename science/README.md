@@ -16,6 +16,10 @@ This is the authoritative home of the model and converse. A coupling compares cl
 
 The limiting construction separates two questions: the capacity of a fixed finite block channel, and the supremum over choices of finite block channels. The theorem concerns both in their stated order; it does not use an infinite physical block as one channel input.
 
+### Entropy of the mask
+
+[Randomness in the loss pattern](mask-entropy.md) adds a Shannon entropy budget per block. The probability that anything survives controls both the entropy cost and the overlap converse. Adding complete outages to the random stars then recovers the limiting rate. A cut in the network of disjoint masks determines why the first positive rate costs an extra bit beyond $`\tfrac12\log_2(1/\alpha)`$ at high loss.
+
 ## 3. Inspect explicit loss patterns
 
 [Projective geometry and additional loss](geometry-and-loss.md) develops the binary Audoux–Couvreur code with its complete stabilizer and explicit decoder. It then treats three distinct laws: a uniformly retained line, a uniform normal vector, and a uniformly retained line followed by independent thinning.

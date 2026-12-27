@@ -9,10 +9,11 @@ Start with README.md for the question and principal results, and science/README.
 - Channel definition, complementary channel, stochastic flags, coherent information, regularization, and overlap converse: science/model.md.
 - Exact additivity of the overlap-transport quantity and heterogeneous carrier dimensions: science/model.md.
 - Uniform-local-survival minimum and supremum, imported Sun–Jafar codes, exact random-star capacities, binary share accounting, and exact marginal adjustment: science/capacity-envelope.md.
+- Shannon entropy of the full observed mask per block, capacity at small survival, the positive-rate threshold, and exact star capacities with outages: science/mask-entropy.md.
 - Binary projective-plane code, complete one-qubit CSS stabilizer, line-local decoder, normal-vector flags, pairwise reduced-channel equality, and exact thinning capacity: science/geometry-and-loss.md.
 - Exact recovery costs on surviving hardware, optimal installed coupler counts, and capacity after explicit rejection of unserved masks: science/projective-line-recovery.md.
 - Inherited results, current source comparisons, and literature-version limits: references/related-work.md and references/references.bib.
-- Reproduction commands, software dependencies, finite verification scope, and raw outputs: verification/README.md, verification/verify_geometry.py, and verification/results.json.
+- Reproduction commands, software dependencies, finite verification scope, and raw outputs: verification/README.md, verification/verify_mask_entropy.py, verification/verify_geometry.py, verification/results.json and verification/verify_projective_line_recovery.py.
 
 ## Learning and reader routes
 
@@ -20,7 +21,7 @@ The single educational anchor is Nielsen and Chuang, Quantum Computation and Qua
 
 - Start self-directed study with learning/README.md. Use learning/anchor-and-bridge.md for the verified textbook sections, translated notation, and steps connecting the foundations to this project's results.
 - Follow learning/milestones.md for exactly M01–M30, the project-defined background and scientific narrative. Each milestone supplies an understanding target, prior dependencies, conceptual connection, and scientific pointers.
-- To understand the whole argument, read science/README.md, then model.md, capacity-envelope.md, and geometry-and-loss.md in science/.
+- To understand the whole argument, read science/README.md, then model.md, capacity-envelope.md, mask-entropy.md, geometry-and-loss.md and projective-line-recovery.md in science/.
 - To inspect a theorem, use its authoritative topic page and references/related-work.md for the inherited ingredients and comparison scope.
 - To reproduce a finite check, follow verification/README.md and distinguish a new execution from the recorded results.
 
@@ -29,6 +30,8 @@ The educational anchor supplies foundations. The regularized capacity theorem an
 ## Essential distinctions
 
 The capacity envelope is a supremum over finite block sizes and mask laws. The exact minimum is attained by independent erasure. The overlap quantity is a general upper bound, not an asserted capacity formula for every law. Additivity of that bound does not assert additivity of quantum capacity.
+
+For the entropy budget set L = log2(1/alpha). Positive capacity requires more than L/2 + 1 bits for alpha <= 1/16. A rate smaller than order alpha² can survive even when the limiting fraction is zero. The law permits empty blocks and charges them all. Entropy refers to the observed mask after combining duplicate outcomes.
 
 The geometric parameter q labels a finite field for the incidence structure; every physical site in those examples is still a single qubit. The separate Sun–Jafar construction uses larger shares, and all constituent qubits are charged.
 

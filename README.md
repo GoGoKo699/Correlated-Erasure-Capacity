@@ -15,6 +15,22 @@ Both optimizations require every one of the $`n`$ physical qubits to survive wit
 
 Independent erasures attain the lower endpoint. Correlated constructions approach the upper endpoint as their block sizes grow. Thus correlations can support quantum communication at arbitrarily small survival probabilities, while the best possible rate remains quadratic in survival. The attaining storage codes are due to Sun and Jafar; the stochastic capacity converse and its consequences are developed here with the inherited ingredients explicitly attributed.
 
+## How much randomness do the losses need?
+
+Let $`L=\log_2(1/\alpha)`$. Limit the Shannon entropy of the full survivor mask to $`h`$ bits **per block**, with $`h`$ at least the binary entropy of a single survival flag. As survival tends to zero with $`h/L\to\gamma`$, the best rate divided by $`\alpha^2`$ tends to
+
+```math
+\begin{cases}
+0 & 0\le\gamma\le1/2,\\
+(2\gamma-1)/\gamma^2 & 1/2\lt\gamma\lt1,\\
+1 & \gamma\ge1.
+\end{cases}
+```
+
+With three quarters of $`L`$ bits, the channel can keep **eight ninths of the best unrestricted rate** in the limit. Every nonempty mask has probability at most $`\alpha`$, so a budget below $`L`$ forces complete outages. On the other blocks a storage code recovers from every allowed set. An outer erasure code handles the outages.
+
+As survival tends to zero, the infimum entropy for *any* positive capacity is $`L/2+1+O(\alpha L)`$ bits. At survival $`1/16`$, three bits still force zero capacity. A law with about 3.169 bits has capacity $`1/2176`$ logical qubit per physical input qubit. See the [entropy bounds and proofs](science/mask-entropy.md) and [worked example](learning/anchor-and-bridge.md#mask-entropy-and-outages).
+
 ## The overlap converse
 
 A self-coupling $`\pi`$ of $`\mu`$ is a joint distribution of two survivor sets $`S,T`$, each individually distributed as $`\mu`$. Define
@@ -87,14 +103,16 @@ The [30-milestone map](learning/milestones.md) develops the background and then 
 From the repository root, run:
 
 ```bash
+python verification/verify_mask_entropy.py
 python verification/verify_geometry.py --output /tmp/geometry-results.json
+python verification/verify_projective_line_recovery.py
 ```
 
 Python, NumPy, and SciPy are required; versions and tested cases are documented in the verification guide. The recorded calculations check geometry through 273 physical qubits, full seven-qubit recovery, and transport optimizations on the observed mask distributions. Finite calculations support the analytical arguments; they do not compute unrestricted quantum capacity numerically.
 
 ## Scope
 
-The extremal law permits arbitrary within-block correlations and growing block sizes. Every input qubit is counted, including all qubits in a larger coding share. The cost of engineering the loss correlations is not optimized. Equal survival at every site is essential: an average-only survival budget can concentrate transmission on protected positions and permit linear rates. The supremum need not be attained by a finite channel, and the overlap bound is not claimed to equal capacity for every mask law.
+The extremal law permits arbitrary within-block correlations and growing block sizes. Every input qubit is counted, including all qubits in a larger coding share. The entropy budget describes the distribution of loss patterns. Hardware cost and worst-case flag length are separate resources. Equal survival at every site is essential: an average-only survival budget can concentrate transmission on protected positions and permit linear rates. The supremum need not be attained by a finite channel, and the overlap bound is not claimed to equal capacity for every mask law.
 
 ## Purpose and contact
 
