@@ -9,7 +9,7 @@ The single educational anchor is **Michael A. Nielsen and Isaac L. Chuang, *Quan
 | Phase | Milestones | Count | Scientific role |
 |---|---|---:|---|
 | Background/preliminaries | M01–M12 | 12 | Join quantum subsystems and channels, entropy and capacity, and binary codes with incidence geometry into one communication model. |
-| Narrative/innovation | M13–M30 | 18 | Develop the overlap converse, establish the extremal envelope, and follow the distinct geometric laws through exact recovery, local diagnostics, and additional loss. |
+| Narrative/innovation | M13–M30 | 18 | Develop the overlap converse, establish the extremal envelope, price the randomness of the mask, and follow the distinct geometric laws through exact recovery, local diagnostics, and additional loss. |
 
 The allocation reflects the need to connect information-theoretic and code-based arguments. Twelve milestones establish their shared language; eighteen track how the arguments fit together without treating each calculation as a separate target. M12 integrates the foundations, and M30 integrates the complete scientific result. Dependencies list direct earlier prerequisites; their own prerequisites are inherited. The progression within each phase is from local objects and mechanisms to the global communication statement.
 
@@ -71,13 +71,13 @@ The allocation reflects the need to connect information-theoretic and code-based
 
 **Central question:** Which features of a loss process are determined by individual survival probabilities?
 
-**Understanding target:** Distinguish the one-site probabilities $`\alpha_i`$, pairwise independence, and the full law $`\mu`$ of a mask. Separate unrestricted correlations inside a block from independent repetitions of the whole block. Recognize that several different joint laws can share the same local statistics.
+**Understanding target:** Distinguish the one-site probabilities $`\alpha_i`$, pairwise independence, and the full law $`\mu`$ of a mask. Separate unrestricted correlations inside a block from independent repetitions of the whole block. Calculate mask entropy after merging identical outcomes. Compare an outage indicator with the full list of surviving sites.
 
 **Dependencies and story role:** [M03](#m03). Identifies the statistical freedom over which the capacity envelope is optimized.
 
 **Conceptual connection:** The project changes correlations while holding physical marginal survival fixed; the repeated channel is still memoryless at the block level.
 
-**Source pointers:** [N&C Appendix 1 and §8.1][nc]; [Model §1](../science/model.md#1-one-channel-use-is-a-finite-block); [Envelope §1](../science/capacity-envelope.md#1-quantifiers-and-the-universal-interval).
+**Source pointers:** [N&C Appendix 1, §§8.1 and 11.1–11.2][nc]; [Model §1](../science/model.md#1-one-channel-use-is-a-finite-block); [Envelope §1](../science/capacity-envelope.md#1-quantifiers-and-the-universal-interval).
 
 ### M05
 
@@ -307,7 +307,7 @@ The allocation reflects the need to connect information-theoretic and code-based
 
 ### M19
 
-**Exact ordinary capacity of uniform random stars**
+**Random stars with and without outages**
 
 **Phase:** Narrative/innovation.
 
@@ -315,11 +315,13 @@ The allocation reflects the need to connect information-theoretic and code-based
 
 **Understanding target:** Combine the inherited perfect decoder with a self-coupling of distinct uniform stars. Use $`|D_a\cap D_b|=K`$ to match the converse to $`K\log_2q`$ logical qubits per block and interpret the normalized rate $`m(m-1)/[\Delta(\Delta-1)]`$.
 
+Allow a uniform star with probability $`s`$ and a complete outage otherwise. Explain how the outer erasure code and the minimum probability of two nonempty masks both give the factor $`[2s-1]_+`$. Work through the [32 draws](anchor-and-bridge.md#mask-entropy-and-outages).
+
 **Dependencies and story role:** [M15](#m15), [M16](#m16), [M18](#m18). Provides an exact family of capacities before taking an extremal limit.
 
-**Conceptual connection:** The code gives achievability for every mask; the stochastic converse separately excludes improvement by general coding across random masks.
+**Conceptual connection:** Exact recovery on a star is only one part of transmission when the mask can also be empty.
 
-**Source pointers:** [N&C §12.4][nc]; [SJ25 Theorem 6][sj25] for the encoder; [Envelope §3, equations (10)–(13)](../science/capacity-envelope.md#3-exact-capacity-of-a-random-star-channel).
+**Source pointers:** [N&C §12.4][nc]; [SJ25 Theorem 6][sj25] for the encoder; [Envelope §3](../science/capacity-envelope.md#3-exact-capacity-of-a-random-star-channel) and [outage calculation](../science/mask-entropy.md#3-a-finite-channel-with-an-exact-rate).
 
 ### M20
 
@@ -339,19 +341,21 @@ The allocation reflects the need to connect information-theoretic and code-based
 
 ### M21
 
-**The complete extremal capacity envelope**
+**Extremal rates and the entropy of the mask**
 
 **Phase:** Narrative/innovation.
 
-**Central question:** What does the equality of the supremal rate with $`\alpha^2`$ mean for finite physical channels?
+**Central question:** How much of the $`\alpha^2`$ ceiling survives a limit on the randomness of the losses?
 
 **Understanding target:** Combine the universal bound with $`m=\lfloor\alpha\Delta\rfloor`$ and growing finite constructions to obtain $`F_+(\alpha)=\alpha^2`$ for every $`\alpha\in[0,1]`$. State the quantifiers: for every accuracy in rate there is a finite block with an exact code approaching the ceiling. Integrate this with $`F_-(\alpha)=(2\alpha-1)_+`$ without asserting finite-size attainment or an efficient construction.
+
+At high loss derive $`s\log_2(1/\alpha)\le H(S)`$ from the largest possible nonempty atom. Combine this with conditional survival $`\alpha/s`$ to recover the limiting $`8/9`$ fraction at a three-quarter budget. Explain how a cut in the disjointness network locates the intersecting family responsible for the extra bit at the onset of positive capacity.
 
 **Dependencies and story role:** [M17](#m17), [M19](#m19), [M20](#m20). Synthesizes the first main branch: the sharp range of possible capacities at fixed marginals.
 
 **Conceptual connection:** Matching upper and lower arguments answer an extremal question while preserving the distinction between a particular channel and a supremum over channels.
 
-**Source pointers:** [N&C §12.4][nc] for the communication framework; [Envelope §§6–7](../science/capacity-envelope.md#6-the-supremal-envelope), especially equations (19)–(21); [Related work §2](../references/related-work.md#2-distributed-storage-the-closest-coding-antecedent).
+**Source pointers:** [N&C §12.4][nc] for the communication framework; [Envelope §§6–7](../science/capacity-envelope.md#6-the-supremal-envelope), especially equations (19)–(21), [mask entropy and onset](../science/mask-entropy.md), [Related work §2](../references/related-work.md#2-distributed-storage-the-closest-coding-antecedent).
 
 ### M22
 

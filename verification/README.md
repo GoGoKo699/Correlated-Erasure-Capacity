@@ -12,6 +12,22 @@ The script requires Python 3.10 or newer, NumPy, and SciPy. The recorded run use
 python verification/verify_geometry.py --output /tmp/geometry-results.json
 ```
 
+## Mask entropy
+
+Run `python verification/verify_mask_entropy.py` with the same dependencies. The [script](verify_mask_entropy.py) builds the actual node incidence masks. Each star gets one equally likely draw. Empty draws are combined into one observed outcome for entropy. For transport the same outcome can be split uniformly back into its draws, since this preserves all intersection costs. By the permutation decomposition of doubly stochastic matrices, a minimum-cost assignment therefore finds the exact minimum. A second check uses maximum bipartite matching on disjoint pairs only.
+
+| Stars | Label size | Empty draws | Survival | Mask entropy in bits | Minimum overlap per node |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 2 | 6 | 1/7 | 2.699514 | 1/196 |
+| 6 | 3 | 2 | 3/8 | 2.750000 | 1/10 |
+| 15 | 2 | 17 | 1/16 | 2.828535 | 0 |
+| 16 | 2 | 16 | 1/16 | 3.000000 | 0 |
+| 17 | 2 | 15 | 1/16 | 3.168645 | 1/2176 |
+
+With 16 stars, simply multiplying the code rate by the fraction of nonempty blocks predicts a positive rate. A disjoint matching rules this out. With eight stars the 14 draws would appear to exceed the budget of $`\log_2 7`$ bits if empty draws were counted separately. Their actual mask entropy fits.
+
+The script also checks the rounded construction for $`h=3L/4`$ with $`L=64,256,1024,4096`$ using rational arithmetic. The fractions of the ceiling range from 0.748642 to 0.885759. This step evaluates parameters without materializing the enormous codes. The [analytical proof](../science/mask-entropy.md) establishes the limit and the onset bound.
+
 ## What is checked
 
 - **Exact integer geometry, for q = 2, 4, 8, 16:** projective point and line counts, incidence degrees, one-point intersections, and binary line-difference spaces.
