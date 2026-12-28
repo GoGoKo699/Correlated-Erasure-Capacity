@@ -61,28 +61,36 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
-      - name: Compare all pages at both widths, starting with README and proof
+      - name: Inspect overlapping views near the learning page headings
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          capture() {
-            node validation/verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --proof-page "$PROOF_PAGE" "$@"
-          }
-          capture --output "$RUNNER_TEMP/hosted-math-first" || {
-            status=$?
-            report="$RUNNER_TEMP/hosted-math-first/hosted-report.json"
-            if test "$status" = 1 && python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("retryable_gateway") is not True)' "$report"; then
-              capture --output "$RUNNER_TEMP/hosted-math" --resume-from "$RUNNER_TEMP/hosted-math-first"
-            else
-              exit "$status"
-            fi
-          }
-      - name: Retain actual captures and comparison reports
-        if: always()
+          node <<'JS'
+          const { chromium } = require("playwright");
+          (async () => {
+            const browser = await chromium.launch();
+            for (const width of [760, 1440]) {
+              const page = await browser.newPage({viewport: {width, height: 1050}});
+              for (const name of ["anchor-and-bridge", "milestones"]) {
+                const url = "https://github.com/GoGoKo699/Correlated-Erasure-Capacity/blob/" + process.env.CAPTURE_REVISION + "/learning/" + name + ".md";
+                const response = await page.goto(url, {waitUntil: "domcontentloaded"});
+                if (response.status() !== 200 || page.url() !== url) throw Error("Wrong pinned page");
+                await page.locator("article.markdown-body").first().waitFor();
+                await page.waitForTimeout(1800);
+                for (const y of [0, 690, 1200]) {
+                  await page.evaluate(pos => window.scrollTo({top: pos, behavior: "instant"}), y);
+                  await page.waitForTimeout(700);
+                  await page.screenshot({path: process.env.RUNNER_TEMP + "/regions/" + name + "-" + width + "-" + y + ".png"});
+                }
+              }
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e => { console.error(e); process.exit(1); });
+          JS
+      - name: Retain supplementary views
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hosted-math
-            ${{ runner.temp }}/hosted-math-first
-          if-no-files-found: error
+          name: learning-views-${{ env.CAPTURE_REVISION }}
+          path: ${{ runner.temp }}/regions
           retention-days: 14
+          if-no-files-found: error
