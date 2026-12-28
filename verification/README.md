@@ -69,3 +69,7 @@ The script also checks the Pauli action of the complete-graph recovery circuits 
 ## Relation to the proofs
 
 [Geometry and loss](../science/geometry-and-loss.md) contains the general algebraic arguments, explicit normalized couplings, and the inherited-code attribution. The finite checks target normalization errors, hidden use of a latent-line label, surplus logical degrees of freedom, and incorrect transport costs. They do not establish the all-field theorems, certify literature novelty, or numerically compute unrestricted quantum capacity.
+
+## One-bit Fano assistance
+
+Run `python3 verification/verify_fano.py` with assertions enabled. This [standard-library check](verify_fano.py) expands the [entropy certificate](../science/fano-assistance.md) from sets, verifies the shared-line example and checks the scalar rank lemma by enumerating all 29,212 binary row spaces. Counts are checked against the number of independent ordered bases divided by the number of bases of each subspace. A two-column example violates the scalar inequality, illustrating the limitation of that proof. Its noncommuting rows alone do not define a stabilizer code. The passage to collective inputs is analytic.
