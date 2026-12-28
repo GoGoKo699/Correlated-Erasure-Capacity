@@ -223,6 +223,12 @@ The CNOT and stabilizer tools from **N&C §§4.3 and 10.5** also describe the lo
 
 The [joint proof](../science/projective-line-recovery.md) then counts how many such pairings can be installed. One coupler helps only its own projective line when erased sites are unavailable. Rejecting all masks other than the feasible full lines gives an explicit physical flag law. Apply the overlap method again to that law and use the ordinary erasure formula for the decoder's achievable rate. At $`q=2`$, four installed couplers give four acceptable lines out of seven and hence capacity $`1/7`$ at full retention.
 
+### 4.9 Count the report
+
+Read N&C §§1.3.6–7 (pp. 25–26) on Bell pairs and teleportation alongside the [assisted example](../science/fano-assistance.md). In a seven-qubit Steane block the receiver uses one of three output qubits for the logical state. Coherent recovery makes the other two available as halves of Bell pairs. Teleporting four missing qubits needs the pairs from just two such blocks. Count the report bits separately to see why the protocol uses eight blocks altogether.
+
+Now use §§11.4 and 12.4.2. Given the mask, subtract the entropy of the lost sites from that of the received sites. For the maximally mixed Steane code this gives 3 − 2 = 1 bit of coherent information. For seven uncoded qubits it gives 3 − 4 = −1. Across the eight blocks the difference totals six bits. The eight-bit report increases it to fourteen. This saturates the report inequality, leaving the harder task of bounding the entropy difference over encoders. The [weighted inequalities](../science/fano-assistance.md#seven-columns-for-arbitrary-collective-inputs) use the Fano incidence relations. The sharper binary rank argument also uses the separate checks from §§10.4–5.
+
 ## 5. Reading routes
 
 For the full conceptual story, use [M01–M12](milestones.md) to assemble the physical systems, flags, entropy tools, and coding framework, then [M13–M30](milestones.md) to connect the converse, achieving sequence, geometric examples, and their physical meaning. The map has exactly 30 project-defined targets; this bridge explains the connections between them rather than defining another sequence.

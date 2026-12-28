@@ -30,7 +30,11 @@ The normal-vector example explains why one- and two-site channel summaries canno
 
 [Recovery cost and capacity for filtered projective-line erasures](projective-line-recovery.md) links the complete-line CSS decoder to the companion compiler's exact CNOT cost. At the minimum budget of $`q/2`$ CNOTs, one matching per accepted line gives the optimal number of served lines for a given number of installed couplers. Explicitly erasing rejected outputs gives a filtered channel whose exact capacity follows from a self-coupling of accepted lines and empty masks.
 
-## 5. Check dependencies and calculations
+## 5. Give a helper access to the lost sites
+
+[One-bit assistance](fano-assistance.md) changes the communication resources. It compares an exact eight-block protocol with a seven-column entropy inequality and a sharper CSS rank bound. It explains why pairing two layers under the same line changes what is attainable.
+
+## 6. Check dependencies and calculations
 
 [Related work](../references/related-work.md) separates the inherited storage bounds, code constructions, and compound-channel results from the stochastic capacity statements. [Verification](../verification/README.md) gives the executable finite checks and their scope. The general theorems rely on the analytical proofs and the explicitly cited construction dependency, not on extrapolating numerical data.
 

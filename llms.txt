@@ -12,6 +12,7 @@ Start with README.md for the question and principal results, and science/README.
 - Shannon entropy of the full observed mask per block, capacity at small survival, the positive-rate threshold, and exact star capacities with outages: science/mask-entropy.md.
 - Binary projective-plane code, complete one-qubit CSS stabilizer, line-local decoder, normal-vector flags, pairwise reduced-channel equality, and exact thinning capacity: science/geometry-and-loss.md.
 - Exact recovery costs on surviving hardware, optimal installed coupler counts, and capacity after explicit rejection of unserved masks: science/projective-line-recovery.md.
+- Separate assisted model with a logged uniform Fano line and one report bit per block in aggregate: science/fano-assistance.md. General rate between 7/4 and 9/5, CSS optimum 7/4. Run verification/verify_fano.py.
 - Inherited results, current source comparisons, and literature-version limits: references/related-work.md and references/references.bib.
 - Reproduction commands, software dependencies, finite verification scope, and raw outputs: verification/README.md, verification/verify_mask_entropy.py, verification/verify_geometry.py, verification/results.json and verification/verify_projective_line_recovery.py.
 

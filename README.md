@@ -87,6 +87,10 @@ Q_H(t)=\left[2t^{q+1}\frac{m(H)}{q^2+q+1}-1\right]_+
 
 in qubits per physical block, optimized over installed coupler graphs with at most $`H`$ edges. In the unthinned seven-qubit Fano example, four couplers first give positive capacity, $`1/7`$ qubit per block, and seven couplers serve every line. The [joint proof](science/projective-line-recovery.md) gives the exact extraction cost, matching construction, and all-encoder converse for this filter. See the [companion compiler benchmark](https://github.com/GoGoKo699/Quantum-Erasure-Recovery-Compiler/blob/main/science/benchmarks.md#projective-line-recovery) for circuit and compiler details.
 
+## What can one report bit buy?
+
+Give the complement of each uniform Fano line to a helper and log the positions for both parties. With one classical bit per block in aggregate, [Coherent Erasure Assistance](https://github.com/GoGoKo699/Coherent-Erasure-Assistance) shows how to recover **14 logical qubits on eight blocks** using Bell pairs left by Steane decoding. The [collective converse](science/fano-assistance.md) combines its report bound with the line geometry here. The rate is at most **9/5** for arbitrary encoders and exactly **7/4** for CSS subspace codes, even with checks spanning many independently masked blocks. This separate assisted channel has no installed-coupler filter.
+
 ## Learn the project
 
 The single educational anchor is **Michael A. Nielsen and Isaac L. Chuang, *Quantum Computation and Quantum Information*, 10th Anniversary Edition (Cambridge University Press, 2010)**. The [source bridge](learning/anchor-and-bridge.md) connects its treatment of channels, error correction, stabilizers, and entropy to this project's stochastic capacity arguments. It identifies the further research ingredients and explains how their assumptions enter the proofs.
@@ -106,6 +110,7 @@ From the repository root, run:
 python verification/verify_mask_entropy.py
 python verification/verify_geometry.py --output /tmp/geometry-results.json
 python verification/verify_projective_line_recovery.py
+python verification/verify_fano.py
 ```
 
 Python, NumPy, and SciPy are required; versions and tested cases are documented in the verification guide. The recorded calculations check geometry through 273 physical qubits, full seven-qubit recovery, and transport optimizations on the observed mask distributions. Finite calculations support the analytical arguments; they do not compute unrestricted quantum capacity numerically.

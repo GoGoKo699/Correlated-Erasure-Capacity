@@ -497,6 +497,8 @@ At high loss derive $`s\log_2(1/\alpha)\le H(S)`$ from the largest possible none
 
 As a final application, set $`q=2`$ and install four one-edge line matchings on distinct lines. Derive the complete acceptance probability $`4/7`$ before thinning and the filtered capacity $`1/7`$. Explain why the coupling must use the masks after the hardware filter, and why extraction needs a separate post-erasure gate budget.
 
+Finally give a helper the four missing qubits without a hardware filter. Use the [report calculation](anchor-and-bridge.md#49-count-the-report) to explain the [7/4 protocol and 9/5 ceiling](../science/fano-assistance.md). Identify why independent lines matter when quotienting binary check columns and why the shared-line construction does not close the gap.
+
 **Dependencies and story role:** [M21](#m21), [M24](#m24), [M26](#m26), [M29](#m29). Closes the narrative phase by integrating the results, their mechanisms, and their limits.
 
 **Conceptual connection:** Joint loss structure determines which quantum information can be recovered; entropy and overlap quantify the universal restrictions, and explicit codes show when those restrictions are sharp.
